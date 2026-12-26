@@ -1,16 +1,26 @@
-# Repository instructions
+# Munitor
 
-Read `CLAUDE.md`, `CONTRIBUTING.md`, `docs/SESSION-STATE.md`, and `docs/TODO.md`
-before substantive work. Munitor is a CircleCI orb: source changes belong under
-`src/`, generated packed scripts must remain synchronized, and consumer behavior
-must be covered by BATS fixtures and assertions.
+Level: Runs for people
 
-Use feature branches targeting `develop`; `main` is release-only. Run `make all`
-before opening a pull request and `make validate` when the CircleCI CLI is
-available. Publish development snapshots from feature or `develop`; publish
-stable orb versions only from semantic version tags on `main`.
+Read [AGENTS.workflow.md](AGENTS.workflow.md) and [AGENTS.project.md](AGENTS.project.md) before starting. The project rules there apply to every agent.
 
-For deployment changes, preserve the established contract: repository-owned
-Dockerfiles are opt-in, consolidated GitOps paths are repository-relative
-`kustomization.yaml` files, and `production_only` prevents non-main write-back.
-Never put credentials in manifests, fixtures, logs, or documentation.
+Use `KofTwentyTwo/standards` on `main` at `~/.local/share/standards`. For a fresh copy, run `git clone --depth 1 --branch main git@git.kof22.com:KofTwentyTwo/standards.git ../kof-standards` in bash.
+Read `CORE.md`, `practice/agents.md`, `code/README.md` and `practice/changes.md`. For the files you change, see `code/shell.md`.
+
+## Commands
+
+```bash
+make all
+```
+
+## Map
+
+`src/` defines the orb. `scripts/` and `tests/` hold helpers and consumer checks.
+
+## Traps
+
+Keep packed scripts in sync. Validate generated YAML before a release and keep production image updates scoped to their declared paths.
+
+## Differences
+
+This repository ships a CircleCI orb. Use `develop` for integration and reserve `main` for release.
